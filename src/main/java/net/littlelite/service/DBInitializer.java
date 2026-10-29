@@ -11,6 +11,7 @@ import io.agroal.api.AgroalDataSource;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
+import lombok.extern.slf4j.Slf4j;
 import net.littlelite.model.Person;
 
 import java.io.BufferedReader;
@@ -21,8 +22,6 @@ import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
-
-import lombok.extern.slf4j.Slf4j;
 
 @ApplicationScoped
 @Slf4j

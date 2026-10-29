@@ -15,7 +15,6 @@ import net.littlelite.dto.PersonDTO;
 import net.littlelite.service.PersonService;
 
 import java.net.URI;
-import java.util.List;
 
 @Path("/api/persons")
 public class PersonController

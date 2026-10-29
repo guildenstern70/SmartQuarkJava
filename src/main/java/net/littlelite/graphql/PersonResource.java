@@ -7,12 +7,12 @@
 
 package net.littlelite.graphql;
 
-import org.eclipse.microprofile.graphql.Description;
-import org.eclipse.microprofile.graphql.GraphQLApi;
-import org.eclipse.microprofile.graphql.Query;
 import jakarta.inject.Inject;
 import net.littlelite.dto.PersonDTO;
 import net.littlelite.service.PersonService;
+import org.eclipse.microprofile.graphql.Description;
+import org.eclipse.microprofile.graphql.GraphQLApi;
+import org.eclipse.microprofile.graphql.Query;
 
 import java.util.List;
 
