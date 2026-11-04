@@ -4,7 +4,7 @@
 - This repo is a single-module Quarkus app (`build.gradle.kts`) using Gradle Kotlin DSL, Quarkus `3.34.3`, Lombok, MapStruct, Hibernate ORM/Panache, PostgreSQL, Qute/REST Qute, SmallRye OpenAPI, SmallRye GraphQL, and SmallRye Health.
 - Java is pinned to `VERSION_25`; keep new code compatible with that target.
 - The only pre-existing agent-facing guidance was `README.md`; there were no other `AGENT*.md`, Copilot, Cursor, or Claude rule files.
-- HTTP entry points are now split between the server-rendered landing page controller (`src/main/java/net/littlelite/controller/web/IndexController.java`), JSON REST controllers under `src/main/java/net/littlelite/controller/rest/` (`PersonController`, `PhoneController`), and the GraphQL API in `src/main/java/net/littlelite/graphql/PersonResource.java`.
+- HTTP entry points are now split between the server-rendered landing page controller (`src/main/java/net/littlelite/controller/web/IndexController.java`), the Scalar API reference controller (`src/main/java/net/littlelite/controller/web/ScalarController.java`), JSON REST controllers under `src/main/java/net/littlelite/controller/rest/` (`PersonController`, `PhoneController`), and the GraphQL API in `src/main/java/net/littlelite/graphql/PersonResource.java`.
 
 ## Where to look first
 - `src/main/java/net/littlelite/Main.java`: Quarkus entry point; it just logs and waits for shutdown.
@@ -16,7 +16,7 @@
 - `src/main/java/net/littlelite/service/PersonService.java` and `src/main/java/net/littlelite/service/PhoneService.java`: DTO-in/DTO-out CRUD logic used by the API layers.
 - `src/main/resources/application.yml`: app metadata, logging format, and datasource kind.
 - `src/main/resources/import.sql`: canonical seed data for `person` and `phone`.
-- `src/main/resources/templates/index.qute.html`: Qute template rendered for `/`, with links to Swagger UI, GraphQL UI, Health UI, metrics, and the OpenAPI document.
+- `src/main/resources/templates/index.qute.html`: Qute template rendered for `/`, with links to Scalar UI, GraphQL UI, Health UI, metrics, and the OpenAPI document.
 - `src/main/java/net/littlelite/model/*.java`: the domain model (`Person`, `Phone`) built on Panache active record.
 
 ## Runtime/data flow
@@ -28,7 +28,7 @@
 - Web flow for the landing page is `GET /` → `IndexController.get()` → injected Qute `Template index` → `src/main/resources/templates/index.qute.html`.
 - REST flows are `GET/POST/PUT/DELETE /api/persons` plus `POST /api/persons/by-id` → `PersonController` → `PersonService`, and the same shape under `/api/phones` → `PhoneController` → `PhoneService`.
 - GraphQL flow is `Query allPersons` → `PersonResource.getAllPersons()` → `PersonService.findAll()`.
-- Health and GraphQL UIs are extension-provided and enabled from `application.yml`; the landing page links to `/q/swagger-ui`, `/q/graphql-ui`, `/q/health-ui`, `/q/metrics`, and `/q/openapi?format=json`.
+- Health and GraphQL UIs are extension-provided and enabled from `application.yml`; the landing page links to `/scalar`, `/q/graphql-ui`, `/q/health-ui`, `/q/metrics`, and `/q/openapi?format=json`. Swagger UI is disabled in favor of Scalar.
 
 ## Persistence and mapping conventions
 - Entities extend `PanacheEntity` (`Person`, `Phone`) and startup code still uses active record patterns (`Person.count()`), but `src/main/java/net/littlelite/dao` now also contains `PanacheRepositoryBase` DAOs (`PersonDAO`, `PhoneDAO`). Those DAOs are not referenced by the current startup or web flow.
@@ -54,7 +54,7 @@
 - Tests: `./gradlew --no-daemon test` now runs `src/test/java/net/littlelite/mapper/SimpleMapperTest.java`, `src/test/java/net/littlelite/service/PersonServiceTest.java`, and `src/test/java/net/littlelite/service/PhoneServiceTest.java` under `@QuarkusTest`. In the current repo state it requires either a configured datasource URL or Docker-backed Quarkus Dev Services; otherwise the test task fails during datasource startup.
 - Build/package: `./gradlew --no-daemon build -x test` succeeds and produces the runnable app under `build/quarkus-app/` plus the regular jar under `build/libs/`. A plain `build` also inherits the current test-environment requirement above.
 - Native/container packaging instructions in `README.md` and Dockerfiles under `src/main/docker/` are standard Quarkus-generated scaffolding.
-- In dev mode, the implemented API surfaces are discoverable at `/q/swagger-ui`, `/q/graphql-ui`, `/q/health-ui`, and `/q/openapi`.
+- In dev mode, the implemented API surfaces are discoverable at `/scalar`, `/q/graphql-ui`, `/q/health-ui`, and `/q/openapi`.
 
 ## Practical agent guidance
 - Treat `build/` as generated output; change sources under `src/` and Gradle files, not packaged artifacts.

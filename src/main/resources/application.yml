@@ -11,6 +11,9 @@ quarkus:
     color: true
   datasource:
     db-kind: postgresql
+  swagger-ui:
+    always-include: false
+    enabled: false
   smallrye-health:
     ui:
       always-include: true
@@ -35,4 +38,4 @@ mp:
             name: Alessio Saltarin
     scan:
       exclude:
-        classes: net.littlelite.controller.web.IndexController
+        classes: net.littlelite.controller.web.IndexController,net.littlelite.controller.web.ScalarController

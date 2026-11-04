@@ -1,0 +1,54 @@
+<!--
+  ~ The SmartQuark Project
+  ~ Copyright (c) Alessio Saltarin, 2021-26
+  ~ This software is licensed under MIT License
+  ~ See LICENSE
+  -->
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmartQuark – API Reference</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <!-- Google Font matching index page -->
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;600;700&display=swap" rel="stylesheet">
+{|
+    <style>
+        :root, .light-mode {
+            --scalar-background-1: #f6f9fc;
+            --scalar-background-2: #f8fbff;
+            --scalar-background-3: #ffffff;
+            --scalar-color-accent: #1f6feb;
+            --scalar-font: 'Rubik', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, #f8fbff 0%, #f6f9fc 100%);
+            min-height: 100vh;
+        }
+    </style>
+|}
+</head>
+<body>
+    <div id="app"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+{|
+    <script>
+        Scalar.createApiReference('#app', {
+            url: '/q/openapi',
+            theme: 'default',
+            darkMode: false,
+            forceDarkModeState: 'light',
+            layout: 'modern',
+            showSidebar: true
+        });
+    </script>
+|}
+</body>
+</html>
