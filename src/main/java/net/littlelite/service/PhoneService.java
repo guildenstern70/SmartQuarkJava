@@ -9,9 +9,10 @@ package net.littlelite.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.NotFoundException;
+import net.littlelite.dao.PersonDAO;
+import net.littlelite.dao.PhoneDAO;
 import net.littlelite.dto.PhoneDTO;
 import net.littlelite.mapper.SimpleMapper;
 import net.littlelite.model.Person;
@@ -23,20 +24,22 @@ import java.util.List;
 public class PhoneService
 {
     private final SimpleMapper simpleMapper;
-    private final EntityManager entityManager;
+    private final PhoneDAO phoneDAO;
+    private final PersonDAO personDAO;
 
     @Inject
     public PhoneService(SimpleMapper simpleMapper,
-                        EntityManager entityManager)
+                        PhoneDAO phoneDAO,
+                        PersonDAO personDAO)
     {
         this.simpleMapper = simpleMapper;
-        this.entityManager = entityManager;
+        this.phoneDAO = phoneDAO;
+        this.personDAO = personDAO;
     }
 
     public List<PhoneDTO> findAll()
     {
-        return Phone.<Phone>listAll()
-                .stream()
+        return phoneDAO.findAll()
                 .map(simpleMapper::phoneToPhoneDTO)
                 .toList();
     }
@@ -57,21 +60,10 @@ public class PhoneService
     @Transactional
     public PhoneDTO create(PhoneDTO phoneDTO)
     {
-        Person person = resolvePerson(phoneDTO);
-        Long nextId = getNextPhoneId();
-
-        entityManager.createNativeQuery("""
-                INSERT INTO phone (id, prefix, number, person_id)
-                VALUES (?1, ?2, ?3, ?4)
-                """)
-                .setParameter(1, nextId)
-                .setParameter(2, phoneDTO.getPrefix())
-                .setParameter(3, phoneDTO.getNumber())
-                .setParameter(4, person == null ? null : person.getId())
-                .executeUpdate();
-
-        Phone phone = getRequiredPhone(nextId);
-        return simpleMapper.phoneToPhoneDTO(phone);
+        Phone phone = simpleMapper.phoneDTOToPhone(phoneDTO);
+        phone.setPerson(resolvePerson(phoneDTO));
+        Phone saved = phoneDAO.insert(phone);
+        return simpleMapper.phoneToPhoneDTO(saved);
     }
 
     @Transactional
@@ -85,7 +77,8 @@ public class PhoneService
         existing.setNumber(updated.getNumber());
         existing.setPerson(resolvePerson(phoneDTO));
 
-        return simpleMapper.phoneToPhoneDTO(existing);
+        Phone saved = phoneDAO.update(existing);
+        return simpleMapper.phoneToPhoneDTO(saved);
     }
 
     @Transactional
@@ -94,7 +87,7 @@ public class PhoneService
         Long id = getRequiredId(phoneDTO);
         Phone existing = getRequiredPhone(id);
         PhoneDTO deleted = simpleMapper.phoneToPhoneDTO(existing);
-        existing.delete();
+        phoneDAO.delete(existing);
         return deleted;
     }
 
@@ -103,7 +96,7 @@ public class PhoneService
     {
         Phone existing = getRequiredPhone(id);
         PhoneDTO deleted = simpleMapper.phoneToPhoneDTO(existing);
-        existing.delete();
+        phoneDAO.delete(existing);
         return deleted;
     }
 
@@ -119,8 +112,7 @@ public class PhoneService
 
     private Phone getRequiredPhone(Long id)
     {
-        return Phone.findByIdOptional(id)
-                .map(Phone.class::cast)
+        return phoneDAO.findById(id)
                 .orElseThrow(() -> new NotFoundException("Phone not found: " + id));
     }
 
@@ -132,19 +124,7 @@ public class PhoneService
         }
 
         Long personId = phoneDTO.getPerson().getId();
-        return Person.findByIdOptional(personId)
-                .map(Person.class::cast)
+        return personDAO.findById(personId)
                 .orElseThrow(() -> new NotFoundException("Person not found: " + personId));
     }
-
-    private Long getNextPhoneId()
-    {
-        Number maxId = (Number) entityManager.createNativeQuery("SELECT COALESCE(MAX(id), 0) FROM phone")
-                .getSingleResult();
-        return maxId.longValue() + 1L;
-    }
 }
-
-
-
-

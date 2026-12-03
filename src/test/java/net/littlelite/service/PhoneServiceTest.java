@@ -11,6 +11,8 @@ import io.quarkus.test.TestTransaction;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.NotFoundException;
+import net.littlelite.dao.PersonDAO;
+import net.littlelite.dao.PhoneDAO;
 import net.littlelite.dto.PersonDTO;
 import net.littlelite.dto.PhoneDTO;
 import net.littlelite.model.Person;
@@ -28,6 +30,12 @@ public class PhoneServiceTest
 {
     @Inject
     PhoneService phoneService;
+
+    @Inject
+    PhoneDAO phoneDAO;
+
+    @Inject
+    PersonDAO personDAO;
 
     @Test
     public void testUpdateThrowsNotFoundWhenPhoneDoesNotExist()
@@ -80,7 +88,7 @@ public class PhoneServiceTest
         assertThat(found.getPrefix(), is(equalTo(created.getPrefix())));
         assertThat(found.getNumber(), is(equalTo(created.getNumber())));
 
-        Phone persisted = Phone.findById(created.getId());
+        Phone persisted = phoneDAO.findById(created.getId()).orElse(null);
         assertThat(persisted, is(notNullValue()));
         assertThat(persisted.getPerson(), is(notNullValue()));
         assertThat(persisted.getPerson().getId(), is(equalTo(personId)));
@@ -108,7 +116,7 @@ public class PhoneServiceTest
     @TestTransaction
     public void testUpdateChangesPhoneFieldsAndPerson()
     {
-        List<Person> persons = Person.listAll();
+        List<Person> persons = personDAO.findAll().toList();
         assertThat(persons.size() >= 2, is(true));
         Long oldPersonId = persons.get(0).getId();
         Long newPersonId = persons.get(1).getId();
@@ -131,7 +139,7 @@ public class PhoneServiceTest
         assertThat(updated.getPrefix(), is(equalTo("+1")));
         assertThat(updated.getNumber(), is(equalTo("888888888")));
 
-        Phone persisted = Phone.findById(created.getId());
+        Phone persisted = phoneDAO.findById(created.getId()).orElse(null);
         assertThat(persisted, is(notNullValue()));
         assertThat(persisted.getPrefix(), is(equalTo("+1")));
         assertThat(persisted.getNumber(), is(equalTo("888888888")));
@@ -158,12 +166,12 @@ public class PhoneServiceTest
 
         assertThat(deleted, is(notNullValue()));
         assertThat(deleted.getId(), is(equalTo(created.getId())));
-        assertThat(Phone.findById(created.getId()), is(nullValue()));
+        assertThat(phoneDAO.findById(created.getId()).isEmpty(), is(true));
     }
 
     private Long getAnyExistingPersonId()
     {
-        Person person = Person.find("order by id").firstResult();
+        Person person = personDAO.findAll().findFirst().orElse(null);
         assertThat(person, is(notNullValue()));
         return person.getId();
     }

@@ -12,7 +12,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
-import net.littlelite.model.Person;
+import net.littlelite.dao.PersonDAO;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -28,16 +28,19 @@ import java.sql.Statement;
 public class DBInitializer
 {
     private final Instance<AgroalDataSource> dataSource;
+    private final PersonDAO personDAO;
 
     @Inject
-    public DBInitializer(Instance<AgroalDataSource> dataSource)
+    public DBInitializer(Instance<AgroalDataSource> dataSource,
+                         PersonDAO personDAO)
     {
         this.dataSource = dataSource;
+        this.personDAO = personDAO;
     }
 
     public void populateDB()
     {
-        var personsOnDb = Person.count();
+        var personsOnDb = personDAO.countPersons();
 
         if (personsOnDb > 0L)
         {

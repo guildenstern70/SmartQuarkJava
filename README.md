@@ -3,14 +3,22 @@
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/904bd2e27151424ea8c1a9070e1e2732)](https://app.codacy.com/gh/guildenstern70/SmartQuarkJava/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![License: ISC](https://img.shields.io/badge/License-ISC-yellow.svg)](https://opensource.org/licenses/ISC)
 
-A template project featuring Quarkus written in Java. 
+A template project featuring **Quarkus 4** written in Java (v0.1.2). 
 Looking for the Kotlin version? Check out the [Kotlin Edition](https://github.com/guildenstern70/SmartQuark)
+
+### Tech Stack
+- **Quarkus 4.0.1** (Gradle `9.6.0`, Java `25`)
+- **CDI 5.0** (`quarkus-arc`)
+- **Jakarta REST 4** (`quarkus-rest`, `quarkus-rest-jackson`, `quarkus-rest-qute`)
+- **Hibernate ORM 8 & Quarkus Data** (`quarkus-data-hibernate`, Jakarta Persistence `4.0`, Jakarta Data `1.1`)
+- **SmallRye GraphQL, OpenAPI (Scalar UI) & Health**
+- **MapStruct & Lombok**
 
 ![screenshot.png](screenshot.png)
 
 ### Development mode
 
-    gradle quarkusDev
+    ./gradlew quarkusDev
 
 This project makes use of Quarkus Dev Services that allow you to run a Postgres database in a container.
 To run the project and the database, you need to have Docker or Podman installed and running.

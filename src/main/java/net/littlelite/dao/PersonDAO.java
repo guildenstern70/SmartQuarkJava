@@ -7,38 +7,36 @@
 
 package net.littlelite.dao;
 
-import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
-import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.data.repository.CrudRepository;
+import jakarta.data.repository.Find;
+import jakarta.data.repository.Query;
+import jakarta.data.repository.Repository;
 import net.littlelite.model.Person;
 
 import java.util.List;
+import java.util.Optional;
 
-@ApplicationScoped
-class PersonDAO implements PanacheRepositoryBase<Person, Integer>
+@Repository
+public interface PersonDAO extends CrudRepository<Person, Long>
 {
-    public List<Person> findByName(String name)
-    {
-        return this.list("name = ?1", name);
-    }
+    @Query("select count(p) from Person p")
+    long countPersons();
 
-    public List<Person> findByNameAndSurname(String name, String surname)
-    {
-        return this.list("name = ?1 and surname = ?2", name, surname);
-    }
+    @Query("select distinct p from Person p left join fetch p.phoneNumbers")
+    List<Person> findAllWithPhones();
 
-    public List<Person> findByEmail(String email)
-    {
-        return this.list("email = ?1", email);
-    }
+    @Query("select p from Person p left join fetch p.phoneNumbers where p.id = :id")
+    Optional<Person> findByIdWithPhones(Long id);
 
-    public List<Person> findBySurname(String surname)
-    {
-        return this.list("surname = ?1", surname);
-    }
+    @Find
+    List<Person> findByName(String name);
 
-    public List<Person> findByAgeGreaterThan(int age)
-    {
-        return this.list("age > ?1", age);
-    }
+    @Find
+    List<Person> findByNameAndSurname(String name, String surname);
 
+    @Find
+    List<Person> findBySurname(String surname);
+
+    @Query("select p from Person p where p.age > :age")
+    List<Person> findByAgeGreaterThan(int age);
 }

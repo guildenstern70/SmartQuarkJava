@@ -19,7 +19,8 @@ dependencies {
     implementation(enforcedPlatform("${quarkusPlatformGroupId}:${quarkusPlatformArtifactId}:${quarkusPlatformVersion}"))
     implementation("io.quarkus:quarkus-rest")
     implementation("io.quarkus:quarkus-rest-jackson")
-    implementation("io.quarkus:quarkus-hibernate-orm-panache")
+    implementation("io.quarkus:quarkus-data-hibernate")
+    implementation("jakarta.data:jakarta.data-api")
     implementation("io.quarkus:quarkus-jdbc-postgresql")
     implementation("io.quarkus:quarkus-arc")
     implementation("io.quarkus:quarkus-hibernate-orm")
@@ -30,14 +31,16 @@ dependencies {
     implementation("io.quarkus:quarkus-smallrye-graphql")
     implementation("io.quarkus:quarkus-smallrye-health")
     implementation("org.mapstruct:mapstruct:1.6.3")
+    annotationProcessor(enforcedPlatform("${quarkusPlatformGroupId}:${quarkusPlatformArtifactId}:${quarkusPlatformVersion}"))
     annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
+    annotationProcessor("org.hibernate.orm:hibernate-processor")
     testImplementation("io.quarkus:quarkus-junit")
     testImplementation("io.rest-assured:rest-assured")
     testImplementation("org.hamcrest:hamcrest:3.0")
 }
 
 group = "net.littlelite"
-version = "0.0.1"
+version = "0.1.2"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_25

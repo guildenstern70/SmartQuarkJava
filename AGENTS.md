@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Scope and current shape
-- This repo is a single-module Quarkus app (`build.gradle.kts`) using Gradle Kotlin DSL, Quarkus `3.34.3`, Lombok, MapStruct, Hibernate ORM/Panache, PostgreSQL, Qute/REST Qute, SmallRye OpenAPI, SmallRye GraphQL, and SmallRye Health.
+- This repo is a single-module Quarkus app (`build.gradle.kts`, version `0.1.2`) using Gradle Kotlin DSL (Gradle `9.6.0`), Quarkus `4.0.1`, CDI `5.0`, Jakarta REST `4`, Lombok, MapStruct, Hibernate ORM `8` / Quarkus Data (`quarkus-data-hibernate`, Jakarta Data `1.1`), PostgreSQL, Qute/REST Qute, SmallRye OpenAPI, SmallRye GraphQL, and SmallRye Health.
 - Java is pinned to `VERSION_25`; keep new code compatible with that target.
 - The only pre-existing agent-facing guidance was `README.md`; there were no other `AGENT*.md`, Copilot, Cursor, or Claude rule files.
 - HTTP entry points are now split between the server-rendered landing page controller (`src/main/java/net/littlelite/controller/web/IndexController.java`), the Scalar API reference controller (`src/main/java/net/littlelite/controller/web/ScalarController.java`), JSON REST controllers under `src/main/java/net/littlelite/controller/rest/` (`PersonController`, `PhoneController`), and the GraphQL API in `src/main/java/net/littlelite/graphql/PersonResource.java`.
@@ -22,7 +22,7 @@
 ## Runtime/data flow
 - Startup flow is `Main` → `StartupService.onStart(...)` → `TitleLogger.logTitle(...)` → `DBInitializer.populateDB()`.
 - `StartupService` injects `SmartQuarkConfig` (`src/main/java/net/littlelite/config/SmartQuarkConfig.java`) plus `DBInitializer`, and logs the effective HTTP port via `@ConfigProperty(name = "quarkus.http.port")`.
-- `DBInitializer.populateDB()` uses `Person.count()` to decide whether the DB is empty; if count is `0`, it loads `import.sql` from the classpath and runs it through an injected `DataSource`.
+- `DBInitializer.populateDB()` uses `personDAO.countPersons()` to decide whether the DB is empty; if count is `0`, it loads `import.sql` from the classpath and runs it through an injected `DataSource`.
 - `DBInitializer` strips `--` comments/blank lines, batches statements split on `;\s*\n`, disables auto-commit, then commits manually. Preserve that behavior if you change seeding.
 - `import.sql` inserts explicit IDs for both tables and resets PostgreSQL sequences with `setval(...)`; if you add seed rows, update IDs/sequence expectations consistently.
 - Web flow for the landing page is `GET /` → `IndexController.get()` → injected Qute `Template index` → `src/main/resources/templates/index.qute.html`.
@@ -31,7 +31,8 @@
 - Health and GraphQL UIs are extension-provided and enabled from `application.yml`; the landing page links to `/scalar`, `/q/graphql-ui`, `/q/health-ui`, `/q/metrics`, and `/q/openapi?format=json`. Swagger UI is disabled in favor of Scalar.
 
 ## Persistence and mapping conventions
-- Entities extend `PanacheEntity` (`Person`, `Phone`) and startup code still uses active record patterns (`Person.count()`), but `src/main/java/net/littlelite/dao` now also contains `PanacheRepositoryBase` DAOs (`PersonDAO`, `PhoneDAO`). Those DAOs are not referenced by the current startup or web flow.
+- Entities (`Person`, `Phone`) are standard Jakarta Persistence `4.0` `@Entity` classes (without Panache inheritance), and `src/main/java/net/littlelite/dao` contains Jakarta Data `@Repository` interfaces (`PersonDAO`, `PhoneDAO`) extending `CrudRepository<..., Long>` and processed at build time by `org.hibernate.orm:hibernate-processor`.
+- Because `quarkus-data-hibernate` repositories are backed by `StatelessSession` by default, `PersonDAO` provides `findAllWithPhones()` and `findByIdWithPhones(Long id)` (`left join fetch p.phoneNumbers`) for eager DTO mapping, and `PersonService` explicitly inserts/updates/deletes child `Phone` entities via `PhoneDAO`.
 - The relationship is bidirectional: `Person.phoneNumbers` is `@OneToMany(mappedBy = "person", cascade = ALL, fetch = LAZY)` and `Phone.person` is `@ManyToOne`.
 - Entity fields are `protected` and entities use Lombok (`@Data`, `@NoArgsConstructor`, `@AllArgsConstructor`, `@EqualsAndHashCode(callSuper = true)`). Match that style if you add model classes.
 - DTOs in `src/main/java/net/littlelite/dto` still use `protected` fields, but they now also use Lombok `@Data` (`PersonDTO`, `PhoneDTO`).

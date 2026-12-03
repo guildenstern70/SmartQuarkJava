@@ -11,6 +11,7 @@ import io.quarkus.test.TestTransaction;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.NotFoundException;
+import net.littlelite.dao.PersonDAO;
 import net.littlelite.dto.PersonDTO;
 import net.littlelite.dto.PhoneDTO;
 import net.littlelite.model.Person;
@@ -28,6 +29,9 @@ public class PersonServiceTest
 {
     @Inject
     PersonService personService;
+
+    @Inject
+    PersonDAO personDAO;
 
     @Test
     public void testUpdateThrowsNotFoundWhenPersonDoesNotExist()
@@ -74,7 +78,7 @@ public class PersonServiceTest
         assertThat(created.getId(), is(notNullValue()));
         assertThat(created.getPhones(), hasSize(3));
 
-        Person persisted = Person.findById(created.getId());
+        Person persisted = personDAO.findByIdWithPhones(created.getId()).orElse(null);
         assertThat(persisted, is(notNullValue()));
         assertThat(persisted.getPhoneNumbers(), hasSize(3));
 

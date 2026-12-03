@@ -26,7 +26,7 @@ public class PhoneController
     }
 
     @GET
-    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
     public Response findAll()
     {
         var phones = this.phoneService.findAll();
@@ -35,6 +35,7 @@ public class PhoneController
 
     @GET
     @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
     public Response findById(@PathParam("id") Long id)
     {
         var phone = this.phoneService.findById(id);
@@ -66,9 +67,9 @@ public class PhoneController
     @DELETE
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response delete(PhoneDTO phoneDTO)
+    public Response delete(@PathParam("id") Long id)
     {
-        var deleted = this.phoneService.delete(phoneDTO.getId());
+        var deleted = this.phoneService.delete(id);
         return Response.ok(deleted).build();
     }
 

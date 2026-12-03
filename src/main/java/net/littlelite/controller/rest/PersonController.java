@@ -53,7 +53,7 @@ public class PersonController
     public Response create(PersonDTO personDTO)
     {
         var created = this.personService.create(personDTO);
-        var location = URI.create(String.format("/api/persons/%d", created.getId()))    ;
+        var location = URI.create(String.format("/api/persons/%d", created.getId()));
         return Response.created(location).entity(created).build();
     }
 
@@ -68,6 +68,7 @@ public class PersonController
 
     @DELETE
     @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
     public PersonDTO delete(@PathParam("id") Long id)
     {
         return this.personService.delete(id);

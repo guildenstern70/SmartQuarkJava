@@ -7,11 +7,11 @@
 
 package net.littlelite.dao;
 
-import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
-import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.data.repository.CrudRepository;
+import jakarta.data.repository.Repository;
 import net.littlelite.model.Phone;
 
-@ApplicationScoped
-public class PhoneDAO implements PanacheRepositoryBase<Phone, Integer>
+@Repository
+public interface PhoneDAO extends CrudRepository<Phone, Long>
 {
 }

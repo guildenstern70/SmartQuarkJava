@@ -1,6 +1,6 @@
 smartquark:
   name: SmartQuark Java Edition
-  version: 0.0.1
+  version: 0.1.2
 quarkus:
   application:
     name: ${smartquark.name}

@@ -8,7 +8,6 @@
 
 package net.littlelite.model;
 
-import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -18,9 +17,9 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@EqualsAndHashCode(callSuper = true, exclude = "person")
+@EqualsAndHashCode(exclude = "person")
 @Entity
-public class Phone extends PanacheEntityBase
+public class Phone
 {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
