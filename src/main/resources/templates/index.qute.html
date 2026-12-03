@@ -8,8 +8,9 @@
 
 <!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="utf-8"/>
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <meta name="googlebot" content="noindex">
@@ -17,8 +18,7 @@
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-          crossorigin="anonymous">
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -37,77 +37,85 @@
 
 <body>
 
-<main class="container main">
-    <section class="hero p-5 rounded-4 shadow-sm">
-        <div class="row align-items-center">
-            <div class="col-lg-11">
-                <h1 class="display-6 fw-bold">SmartQuark – Java Edition</h1>
-                <p class="lead text-muted mb-4"><b class="text-primary">SmartQuark</b> is a production-ready microservice
-                    template built with <b>Quarkus 4</b>,
-                    <b>Quarkus Data</b>, <b>Hibernate ORM 8</b>, <b>CDI 5</b>, <b>Jakarta REST 4</b>, and
-                    <b>SmallRye GraphQL</b>.<br />
-                    It fully supports OpenAPI specifications.
-                    Start building REST and GraphQL APIs quickly with sensible defaults and examples.
-                </p>
+    <main class="container main">
+        <section class="hero p-5 rounded-4 shadow-sm">
+            <div class="row align-items-center">
+                <div class="col-lg-11">
+                    <h1 class="display-6 fw-bold">SmartQuark – Java Edition</h1>
+                    <p class="lead text-muted mb-4"><b class="text-primary">SmartQuark</b> is a production-ready
+                        microservice
+                        template built with <b>Quarkus 4</b>,
+                        <b>Quarkus Data</b>, <b>Hibernate ORM 8</b>, <b>CDI 5</b>, <b>Jakarta REST 4</b>, and
+                        <b>SmallRye GraphQL</b>.<br />
+                        It fully supports OpenAPI specifications.
+                        Start building REST and GraphQL APIs quickly with sensible defaults and examples.
+                    </p>
 
 
-                <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-primary btn-lg" href="/scalar"><i class="bi bi-api me-2"></i>Explore APIs</a>
-                    <a class="btn btn-outline-secondary btn-lg" href="/q/graphql-ui"><i class="bi bi-code-slash me-2"></i>GraphQL</a>
-                    <a class="btn btn-outline-secondary btn-lg" href="/q/health-ui"><i class="bi bi-heart-pulse me-2"></i>Health</a>
-                    <a class="btn btn-outline-secondary btn-lg" href="/q/metrics" aria-label="Metrics"><i class="bi bi-speedometer2 me-2"></i>Metrics</a>
-                    <a class="btn btn-outline-success btn-lg" href="/q/openapi?format=json" download="openapi.json"><i class="bi bi-download me-2"></i>Download OpenAPI</a>
-                </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-primary btn-lg" href="/scalar"><i class="bi bi-api me-2"></i>Explore APIs</a>
+                        <a class="btn btn-outline-secondary btn-lg" href="/q/health-ui"><i
+                                class="bi bi-heart-pulse me-2"></i>Health</a>
+                        <a class="btn btn-outline-secondary btn-lg" href="/q/metrics" aria-label="Metrics"><i
+                                class="bi bi-speedometer2 me-2"></i>Metrics</a>
+                        <a class="btn btn-outline-success btn-lg" href="/q/openapi?format=json"
+                            download="openapi.json"><i class="bi bi-download me-2"></i>Download OpenAPI</a>
+                    </div>
 
-                <div class="mt-4 text-muted small">
-                    Version: <strong>{version}</strong>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="features mt-5">
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title"><i class="bi bi-gear-fill text-primary me-2"></i>Ready-to-use APIs</h5>
-                        <p class="card-text text-muted">Jakarta REST 4 and GraphQL endpoints with examples and automated documentation via OpenAPI / Scalar.</p>
+                    <div class="mt-4 text-muted small">
+                        Version: <strong>{version}</strong>
                     </div>
                 </div>
             </div>
+        </section>
+        <section class="features mt-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-gear-fill text-primary me-2"></i>Ready-to-use APIs
+                            </h5>
+                            <p class="card-text text-muted">Jakarta REST 4 and GraphQL endpoints with examples and
+                                automated documentation via OpenAPI / Scalar.</p>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title"><i class="bi bi-database-fill text-success me-2"></i>Persistence</h5>
-                        <p class="card-text text-muted">Quarkus Data and Hibernate ORM 8 with Jakarta Data repositories and DTO patterns for rapid development.</p>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-database-fill text-success me-2"></i>Persistence</h5>
+                            <p class="card-text text-muted">Quarkus Data and Hibernate ORM 8 with Jakarta Data
+                                repositories and DTO patterns for rapid development.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title"><i
+                                    class="bi bi-shield-lock-fill text-warning me-2"></i>Production-friendly</h5>
+                            <p class="card-text text-muted">Quarkus-native support, container-ready Dockerfiles and
+                                sensible defaults for CI/CD.</p>
+                        </div>
                     </div>
                 </div>
             </div>
+        </section>
+    </main>
 
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title"><i class="bi bi-shield-lock-fill text-warning me-2"></i>Production-friendly</h5>
-                        <p class="card-text text-muted">Quarkus-native support, container-ready Dockerfiles and sensible defaults for CI/CD.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-</main>
+    <footer class="mb-4 text-center text-muted small">
+        <span class="badge bg-secondary ms-2 small">
+            <a href="https://github.com/guildenstern70/SmartQuark" target="_blank">GitHub Repo</a>
+        </span>
+        <span class="badge bg-primary ms-2 small">
+            <a href="mailto:alessiosaltarin@gmail.com">Contact</a>
+        </span>
+    </footer>
 
-<footer class="mb-4 text-center text-muted small">
-    <span class="badge bg-secondary ms-2 small">
-        <a href="https://github.com/guildenstern70/SmartQuark" target="_blank">GitHub Repo</a>
-    </span>
-    <span class="badge bg-primary ms-2 small">
-        <a href="mailto:alessiosaltarin@gmail.com">Contact</a>
-    </span>
-</footer>
-
-<!-- Bootstrap JavaScript Bundle -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    <!-- Bootstrap JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
         crossorigin="anonymous"></script>
 
